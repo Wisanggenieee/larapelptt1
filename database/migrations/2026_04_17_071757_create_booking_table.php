@@ -13,6 +13,10 @@ return new class extends Migration
     {
         Schema::create('booking', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
+            $table->foreignId('mobil_id')->constrained('mobil')->cascadeOnDelete();
+            $table->date('tanggal_booking');
+            $table->string('status')->nullable();
             $table->timestamps();
         });
     }

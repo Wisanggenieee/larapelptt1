@@ -13,6 +13,13 @@ return new class extends Migration
     {
         Schema::create('mobil', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('merek_id')->constrained('merek')->cascadeOnDelete();
+            $table->string('nama_mobil');
+            $table->year('tahun');
+            $table->decimal('harga', 15, 2);
+            $table->integer('stok');
+            $table->text('deskripsi')->nullable();
+            $table->string('status')->nullable();
             $table->timestamps();
         });
     }
